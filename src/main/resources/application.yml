@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: httpkt-spring-boot-demo
+
+clients:
+  products:
+    base-url: http://localhost:8081/api/v1
+    token: demo-products-token
+    connect-timeout: 5s
+    request-timeout: 10s
+  orders:
+    base-url: http://localhost:8082/api/v1
+    token: demo-orders-token
+    connect-timeout: 5s
+    request-timeout: 15s
+
+logging:
+  level:
+    # httpkt logs via System.Logger (bridged to SLF4J/Logback by Spring Boot)
+    io.github.httpkt.dsl: DEBUG
