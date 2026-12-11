@@ -15,13 +15,16 @@ import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.slf4j.LoggerFactory
 import org.slf4j.MDC
+import org.springframework.boot.test.context.SpringBootTest
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Verifies that `httpkt`'s `System.Logger` bridges into Spring Boot's Logback
- * and carries SLF4J MDC fields (such as `traceId`) on the same thread.
+ * Verifies that Spring Boot's `jul-to-slf4j` bridge (`SLF4JBridgeHandler`) routes
+ * `httpkt`'s `System.Logger` into Logback and preserves SLF4J MDC fields (`traceId`)
+ * on the calling thread.
  */
+@SpringBootTest
 class MdcLoggingTest {
 
     @Test
